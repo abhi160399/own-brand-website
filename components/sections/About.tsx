@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { about } from "@/lib/content";
+import { about, features } from "@/lib/content";
 import { gsap, useIsoLayoutEffect } from "@/lib/gsap";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Marquee } from "@/components/ui/Marquee";
@@ -57,6 +57,7 @@ export function About() {
         </p>
       </div>
 
+      {features.clientLogos && (
       <Reveal className="mt-20 md:mt-28">
         <p className="container-x label-mono text-center text-muted">{about.logosLabel}</p>
         <Marquee className="mask-fade-x mt-8" duration={36} gap={72}>
@@ -73,6 +74,7 @@ export function About() {
           ))}
         </Marquee>
       </Reveal>
+      )}
     </section>
   );
 }

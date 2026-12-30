@@ -1,13 +1,38 @@
+import Image from "next/image";
+import { brand } from "@/lib/content";
 import { cn } from "@/lib/cn";
 
-/** ITBIZone mark: four zones on a grid, one lit. */
-export function LogoMark({ className }: { className?: string }) {
+// Source artwork is 1561 × 274. Width/height here set the aspect ratio and the 1x/2x srcset.
+const RATIO = 1561 / 274;
+
+/**
+ * The ITBIZone wordmark. `tone="light"` is the white version for dark backgrounds
+ * (public/itbizone-logo-white.webp, made from the original with the orange dots kept).
+ */
+export function Logo({
+  tone = "dark",
+  height = 18,
+  className,
+  priority,
+  decorative,
+}: {
+  tone?: "dark" | "light";
+  height?: number;
+  className?: string;
+  priority?: boolean;
+  /** Set when a parent already names the link, so the image isn't read twice. */
+  decorative?: boolean;
+}) {
   return (
-    <svg viewBox="0 0 32 32" className={cn("size-5", className)} aria-hidden>
-      <rect x="4" y="4" width="11" height="11" rx="3.5" fill="currentColor" />
-      <rect x="17" y="4" width="11" height="11" rx="5.5" fill="#9B8CFF" />
-      <rect x="4" y="17" width="11" height="11" rx="5.5" fill="currentColor" opacity=".45" />
-      <rect x="17" y="17" width="11" height="11" rx="3.5" fill="currentColor" />
-    </svg>
+    <Image
+      src={tone === "light" ? "/itbizone-logo-white.webp" : "/itbizone-logo.webp"}
+      alt={decorative ? "" : brand.name}
+      width={Math.round(height * RATIO)}
+      height={height}
+      priority={priority}
+      className={cn("w-auto shrink-0 select-none", className)}
+      style={{ height }}
+      draggable={false}
+    />
   );
 }

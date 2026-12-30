@@ -7,7 +7,8 @@ import { TwoToneHeading } from "@/components/ui/TwoToneHeading";
 
 type Item = (typeof testimonials.items)[number];
 
-const AVATAR_TONES = ["from-accent to-accent-2", "from-[#1f1f2e] to-[#4b4b6a]", "from-accent-2 to-[#c9c2ff]"];
+// Logo palette: deep orange, black, and a darker orange; all keep white initials readable.
+const AVATAR_TONES = ["from-accent-press to-accent-deep", "from-[#0a0a0a] to-[#3a3a3a]", "from-[#7a2600] to-accent-press"];
 
 function Card({ item, index }: { item: Item; index: number }) {
   const initials = item.name
@@ -34,9 +35,17 @@ function Card({ item, index }: { item: Item; index: number }) {
           <span className="block text-small font-medium">{item.name}</span>
           <span className="block truncate text-sm text-muted">{item.role}</span>
         </span>
-        <a href={item.linkedin} aria-label={`${item.name} on LinkedIn`} className="text-[#0A66C2] transition-opacity hover:opacity-70">
-          <LinkedIn size={18} />
-        </a>
+        {item.linkedin && item.linkedin !== "#" && (
+          <a
+            href={item.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${item.name} on LinkedIn`}
+            className="text-[#0A66C2] transition-opacity hover:opacity-70"
+          >
+            <LinkedIn size={18} />
+          </a>
+        )}
       </figcaption>
     </figure>
   );

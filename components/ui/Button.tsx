@@ -15,7 +15,8 @@ type ButtonProps = {
 };
 
 const styles: Record<Variant, string> = {
-  primary: "bg-accent text-white shadow-cta hover:bg-accent-deep",
+  // accent-deep, not the brighter logo orange, so white label text passes WCAG AA.
+  primary: "bg-accent-deep text-white shadow-cta hover:bg-accent-press",
   secondary: "border border-line bg-white text-ink hover:border-ink/25",
   dark: "bg-ink text-white shadow-cta hover:bg-black",
   "outline-light": "border border-white/25 text-white hover:border-white/60 hover:bg-white/5",

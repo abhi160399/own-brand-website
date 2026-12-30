@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { AnimatePresence, motion, useMotionValue, useSpring } from "motion/react";
+import Link from "next/link";
+import { motion, useMotionValue, useSpring } from "motion/react";
 import { useRef, useState } from "react";
 import { services } from "@/lib/content";
 import { EASE } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
-import { ArrowUpRight } from "@/components/ui/Icons";
+import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Pill } from "@/components/ui/Pill";
 import { Reveal } from "@/components/ui/Reveal";
@@ -49,50 +50,62 @@ export function Services() {
               const isActive = active === i;
               const dimmed = active !== null && !isActive;
               return (
-                <li key={item.name} className="border-t border-line">
-                  <button
-                    type="button"
-                    aria-expanded={isActive}
-                    aria-controls={`service-${i}`}
-                    onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onClick={() => setActive(isActive ? null : i)}
-                    className="group grid w-full grid-cols-[auto_1fr_auto] items-start gap-x-5 py-7 text-left md:grid-cols-[80px_1fr_auto] md:gap-x-8 md:py-9"
-                  >
-                    <span className="label-mono pt-2 text-muted md:pt-5">{String(i + 1).padStart(2, "0")}</span>
-                    <span>
-                      <span
+                <li
+                  key={item.name}
+                  className="relative border-t border-line"
+                  onPointerEnter={(e) => e.pointerType === "mouse" && setActive(i)}
+                >
+                  <div className="grid w-full grid-cols-[auto_1fr_auto] items-start gap-x-5 py-7 md:grid-cols-[80px_1fr_auto] md:gap-x-8 md:py-9">
+                    <span aria-hidden className="label-mono pt-2 text-muted md:pt-5">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div>
+                      <h3>
+                        {/* The button's ::after covers the whole row, so the row toggles wherever it's clicked. */}
+                        <button
+                          type="button"
+                          aria-expanded={isActive}
+                          aria-controls={`service-${i}`}
+                          onFocus={() => setActive(i)}
+                          onClick={() => setActive(isActive ? null : i)}
+                          className={cn(
+                            "block text-left text-headline font-medium transition-[color,translate] duration-500 ease-out-expo after:absolute after:inset-0",
+                            dimmed ? "text-ink/25" : "text-ink",
+                            isActive && "md:translate-x-3",
+                          )}
+                        >
+                          {item.name}
+                        </button>
+                      </h3>
+                      {/* Always in the HTML (crawlers read it); collapsed with a 0fr grid row and made inert. */}
+                      <div
+                        id={`service-${i}`}
+                        inert={!isActive}
                         className={cn(
-                          "block text-headline font-medium transition-[color,translate] duration-500 ease-out-expo",
-                          dimmed ? "text-ink/25" : "text-ink",
-                          isActive && "md:translate-x-3",
+                          "grid transition-[grid-template-rows,opacity] duration-500 ease-out-expo md:translate-x-3",
+                          isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
                         )}
                       >
-                        {item.name}
-                      </span>
-                      <AnimatePresence initial={false}>
-                        {isActive && (
-                          <motion.span
-                            id={`service-${i}`}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.5, ease: EASE }}
-                            className="block overflow-hidden md:translate-x-3"
+                        <div className="overflow-hidden">
+                          <p className="max-w-[520px] pt-4 text-body text-muted">{item.description}</p>
+                          <div className="flex flex-wrap gap-2 pt-4">
+                            {item.tags.map((t) => (
+                              <span key={t} className="label-mono rounded-pill bg-surface px-3 py-1.5 text-[11px] text-ink-soft">
+                                {t}
+                              </span>
+                            ))}
+                          </div>
+                          <Link
+                            href={`/services/${item.slug}`}
+                            className="relative z-10 mt-5 inline-flex items-center gap-2 text-small font-medium text-accent-deep underline-offset-4 hover:underline"
                           >
-                            <span className="block max-w-[520px] pt-4 text-body text-muted">{item.description}</span>
-                            <span className="flex flex-wrap gap-2 pt-4">
-                              {item.tags.map((t) => (
-                                <span key={t} className="label-mono rounded-pill bg-surface px-3 py-1.5 text-[11px] text-ink-soft">
-                                  {t}
-                                </span>
-                              ))}
-                            </span>
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                    </span>
+                            Explore {item.name.toLowerCase()} <ArrowRight size={16} />
+                          </Link>
+                        </div>
+                      </div>
+                    </div>
                     <span
+                      aria-hidden
                       className={cn(
                         "mt-1 grid size-11 place-items-center rounded-full border transition-all duration-500 ease-out-expo md:mt-2 md:size-14",
                         isActive ? "rotate-45 border-accent bg-accent text-white" : "border-line text-ink",
@@ -100,7 +113,7 @@ export function Services() {
                     >
                       <ArrowUpRight size={20} />
                     </span>
-                  </button>
+                  </div>
                 </li>
               );
             })}

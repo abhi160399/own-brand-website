@@ -1,13 +1,15 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
 import { useId, useState } from "react";
-import { EASE } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 import { Plus } from "./Icons";
 
 type Item = { q: string; a: string };
 
+/**
+ * Every answer is always in the HTML (crawlers and AI tools read closed answers too);
+ * closed panels collapse with a 0fr → 1fr grid transition and are inert.
+ */
 export function Accordion({ items, defaultOpen = 0 }: { items: readonly Item[]; defaultOpen?: number | null }) {
   const [open, setOpen] = useState<number | null>(defaultOpen);
   const id = useId();
@@ -44,22 +46,20 @@ export function Accordion({ items, defaultOpen = 0 }: { items: readonly Item[]; 
                 </span>
               </button>
             </h3>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  id={`${id}-a${i}`}
-                  role="region"
-                  aria-labelledby={`${id}-q${i}`}
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.5, ease: EASE }}
-                  className="overflow-hidden"
-                >
-                  <p className="max-w-[60ch] px-6 pb-6 text-body text-muted md:px-7 md:pb-7">{item.a}</p>
-                </motion.div>
+            <div
+              id={`${id}-a${i}`}
+              role="region"
+              aria-labelledby={`${id}-q${i}`}
+              inert={!isOpen}
+              className={cn(
+                "grid transition-[grid-template-rows,opacity] duration-500 ease-out-expo motion-reduce:transition-none",
+                isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0",
               )}
-            </AnimatePresence>
+            >
+              <div className="overflow-hidden">
+                <p className="max-w-[60ch] px-6 pb-6 text-body text-muted md:px-7 md:pb-7">{item.a}</p>
+              </div>
+            </div>
           </li>
         );
       })}

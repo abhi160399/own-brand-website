@@ -9,6 +9,7 @@ import { Testimonials } from "@/components/sections/Testimonials";
 import { Pricing } from "@/components/sections/Pricing";
 import { FAQ } from "@/components/sections/FAQ";
 import { Footer } from "@/components/sections/Footer";
+import { features } from "@/lib/content";
 
 export default function Home() {
   return (
@@ -17,11 +18,12 @@ export default function Home() {
       <main id="main">
         <Hero />
         <About />
-        <Work />
+        {/* Off until real projects and client quotes exist; see `features` in lib/content.ts. */}
+        {features.work && <Work />}
         <Services />
         <WhyUs />
         <Process />
-        <Testimonials />
+        {features.testimonials && <Testimonials />}
         <Pricing />
         <FAQ />
       </main>

@@ -1,18 +1,25 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { brand, nav } from "@/lib/content";
+import { brand, getPricedService, nav, servicePages } from "@/lib/content";
+import { inr } from "@/lib/format";
 import { EASE } from "@/lib/gsap";
 import { useLenis } from "@/components/providers/SmoothScroll";
 import { cn } from "@/lib/cn";
 import { ArrowUpRight, Close, Menu, WhatsApp } from "@/components/ui/Icons";
-import { LogoMark } from "@/components/ui/Logo";
+import { Logo } from "@/components/ui/Logo";
 
 export function Nav() {
   const [active, setActive] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const lenis = useLenis();
+  // Section links point at the home page; on other pages (e.g. /services/…) they need the "/" prefix.
+  const pathname = usePathname();
+  const base = pathname === "/" ? "" : "/";
+  const onServicePage = pathname.startsWith("/services/");
 
   // Active link follows whichever section crosses the middle of the viewport.
   useEffect(() => {
@@ -46,7 +53,10 @@ export function Nav() {
     setOpen(false);
     requestAnimationFrame(() => {
       const target = document.querySelector<HTMLElement>(hash);
-      if (!target) return;
+      if (!target) {
+        window.location.href = `/${hash}`;
+        return;
+      }
       if (lenis) lenis.scrollTo(target, { force: true });
       else target.scrollIntoView();
     });
@@ -56,18 +66,19 @@ export function Nav() {
     <header className="fixed inset-x-0 top-4 z-50 px-4">
       <nav aria-label="Primary" className="mx-auto flex max-w-max items-center gap-2">
         <a
-          href="#top"
+          href={`${base}#top`}
           aria-label={`${brand.name} home`}
-          className="grid size-[52px] place-items-center rounded-full bg-night text-white shadow-float ring-1 ring-white/10 transition-transform duration-300 hover:scale-105"
+          className="flex h-[52px] items-center rounded-pill bg-night/80 px-5 shadow-float ring-1 ring-white/10 backdrop-blur-xl transition-transform duration-300 hover:scale-105"
         >
-          <LogoMark className="size-6" />
+          <Logo tone="light" height={18} priority decorative />
         </a>
 
         <ul className="hidden items-center gap-0.5 rounded-pill bg-night/80 p-1.5 shadow-float ring-1 ring-white/10 backdrop-blur-xl md:flex">
           {nav.map((item) => {
-            const isActive = active === item.id;
+            const isActive = active === item.id || (onServicePage && item.id === "services");
+            const isServices = item.id === "services";
             return (
-              <li key={item.id} className="relative">
+              <li key={item.id} className={cn("relative", isServices && "group/services")}>
                 {isActive && (
                   <motion.span
                     layoutId="nav-active"
@@ -76,7 +87,7 @@ export function Nav() {
                   />
                 )}
                 <a
-                  href={`#${item.id}`}
+                  href={`${base}#${item.id}`}
                   aria-current={isActive ? "true" : undefined}
                   className={cn(
                     "relative block rounded-pill px-4 py-2.5 text-sm font-medium tracking-[-0.005em] transition-colors duration-300",
@@ -85,6 +96,43 @@ export function Nav() {
                 >
                   {item.label}
                 </a>
+                {/* Services menu: opens on hover or when focus enters, no JS needed */}
+                {isServices && (
+                  <div className="invisible absolute top-full left-1/2 w-[min(640px,92vw)] -translate-x-1/2 pt-3 opacity-0 transition-[opacity,visibility,translate] duration-300 group-focus-within/services:visible group-focus-within/services:opacity-100 group-hover/services:visible group-hover/services:opacity-100">
+                    <ul
+                      aria-label="Services"
+                      className="grid grid-cols-2 gap-1 rounded-[28px] bg-night/95 p-2 shadow-float ring-1 ring-white/10 backdrop-blur-xl"
+                    >
+                      {servicePages.map((s) => {
+                        const svc = getPricedService(s.pricingId);
+                        const current = pathname === `/services/${s.slug}`;
+                        return (
+                          <li key={s.slug}>
+                            <Link
+                              href={`/services/${s.slug}`}
+                              aria-current={current ? "page" : undefined}
+                              className={cn(
+                                "group/link flex items-center justify-between gap-4 rounded-[20px] px-4 py-3.5 transition-colors duration-300",
+                                current ? "bg-white/10" : "hover:bg-white/8",
+                              )}
+                            >
+                              <span>
+                                <span className="block text-sm font-medium text-white">{s.name}</span>
+                                <span className="text-[12px] text-white/55">
+                                  From {inr(svc.tiers[0].price)} {svc.period}
+                                </span>
+                              </span>
+                              <ArrowUpRight
+                                size={16}
+                                className="text-white/40 transition-[rotate,color] duration-500 ease-out-expo group-hover/link:rotate-45 group-hover/link:text-accent-2"
+                              />
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
               </li>
             );
           })}
@@ -121,12 +169,10 @@ export function Nav() {
             animate={{ clipPath: "inset(0 0 0% 0 round 0 0 0px 0px)" }}
             exit={{ clipPath: "inset(0 0 100% 0 round 0 0 40px 40px)" }}
             transition={{ duration: 0.7, ease: EASE }}
-            className="grain fixed inset-0 z-[60] flex flex-col bg-night px-6 pt-4 pb-8 text-white"
+            className="grain fixed inset-0 z-[60] flex flex-col overflow-y-auto bg-night px-6 pt-4 pb-8 text-white"
           >
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-2.5 font-medium">
-                <LogoMark className="size-6" /> {brand.name}
-              </span>
+              <Logo tone="light" height={20} />
               <button
                 type="button"
                 aria-label="Close menu"
@@ -147,7 +193,7 @@ export function Nav() {
                   className="border-b border-night-line"
                 >
                   <a
-                    href={`#${item.id}`}
+                    href={`${base}#${item.id}`}
                     onClick={(e) => goTo(e, `#${item.id}`)}
                     className="flex items-baseline justify-between py-4 text-title font-medium"
                   >
@@ -157,11 +203,33 @@ export function Nav() {
                 </motion.li>
               ))}
             </ul>
-            <div className="mt-auto flex flex-col gap-3">
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.4, duration: 0.6, ease: EASE }}
+              className="mt-8"
+            >
+              <p className="label-mono text-night-muted">Services</p>
+              <ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2.5">
+                {servicePages.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      onClick={() => setOpen(false)}
+                      aria-current={pathname === `/services/${s.slug}` ? "page" : undefined}
+                      className="text-sm text-white/80 transition-colors hover:text-white aria-[current=page]:text-accent-2"
+                    >
+                      {s.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+            <div className="mt-auto flex flex-col gap-3 pt-8">
               <a
                 href={brand.ctaHref}
                 onClick={(e) => goTo(e, brand.ctaHref)}
-                className="flex h-14 items-center justify-center gap-2 rounded-pill bg-accent font-medium shadow-cta"
+                className="flex h-14 items-center justify-center gap-2 rounded-pill bg-accent-deep font-medium shadow-cta"
               >
                 {brand.cta} <ArrowUpRight size={18} />
               </a>

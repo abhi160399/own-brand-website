@@ -42,7 +42,7 @@ function ProjectCard({ project }: { project: Project }) {
         <div className="relative h-[260px] overflow-hidden rounded-inner bg-surface sm:h-[340px] lg:h-[420px]">
           <Image
             src={project.image}
-            alt=""
+            alt={project.imageAlt ?? ""}
             fill
             sizes={project.span === 8 ? "(min-width: 768px) 66vw, 100vw" : "(min-width: 768px) 50vw, 100vw"}
             className="object-cover transition-transform duration-[900ms] ease-out-expo group-hover:scale-[1.04]"

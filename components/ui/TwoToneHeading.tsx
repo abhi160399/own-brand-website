@@ -50,6 +50,8 @@ export function TwoToneHeading({ lines, id, as = "h2", dark, className, immediat
               ),
             )}
           </motion.span>
+          {/* Lines are display:block, so without this the raw text reads "needsto". */}
+          {i < lines.length - 1 && " "}
         </span>
       ))}
     </Tag>

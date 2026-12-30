@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { process } from "@/lib/content";
+import { features, process } from "@/lib/content";
 import { gsap, ScrollTrigger, useIsoLayoutEffect } from "@/lib/gsap";
 import { cn } from "@/lib/cn";
 import { Counter } from "@/components/ui/Counter";
@@ -77,7 +77,7 @@ export function Process() {
                   />
                 </span>
                 <div className="flex items-baseline gap-3">
-                  <span className={cn("label-mono transition-colors duration-500", on ? "text-accent" : "text-muted")}>
+                  <span className={cn("label-mono transition-colors duration-500", on ? "text-accent-deep" : "text-muted")}>
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span className="label-mono text-muted">{step.duration}</span>
@@ -89,18 +89,20 @@ export function Process() {
           })}
         </ol>
 
-        <Reveal className="mt-20 grid overflow-hidden rounded-card bg-surface sm:grid-cols-3 md:mt-28">
-          {process.stats.map((s, i) => (
-            <div key={s.label} className={cn("px-8 py-10 md:px-10 md:py-12", i > 0 && "border-t border-line sm:border-t-0 sm:border-l")}>
-              <Counter
-                value={s.value}
-                suffix={s.suffix}
-                className="block font-mono text-figure font-medium tracking-[-0.06em] text-ink tabular-nums"
-              />
-              <p className="mt-4 text-small text-muted">{s.label}</p>
-            </div>
-          ))}
-        </Reveal>
+        {features.stats && (
+          <Reveal className="mt-20 grid overflow-hidden rounded-card bg-surface sm:grid-cols-3 md:mt-28">
+            {process.stats.map((s, i) => (
+              <div key={s.label} className={cn("px-8 py-10 md:px-10 md:py-12", i > 0 && "border-t border-line sm:border-t-0 sm:border-l")}>
+                <Counter
+                  value={s.value}
+                  suffix={s.suffix}
+                  className="block font-mono text-figure font-medium tracking-[-0.06em] text-ink tabular-nums"
+                />
+                <p className="mt-4 text-small text-muted">{s.label}</p>
+              </div>
+            ))}
+          </Reveal>
+        )}
       </div>
     </section>
   );

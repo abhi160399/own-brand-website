@@ -1,19 +1,21 @@
 # Claude Code Prompt — Premium Studio/Agency Website (inspired by brixstudio.in, not a copy)
 
 > Paste everything below into Claude Code at the root of an empty folder.
-> Swap the values in **BRAND VARIABLES** first. Everything else is written so the result shares the *pattern and feel* of the reference but has its own identity.
+> Swap the values in **BRAND VARIABLES** first. Everything else is written so the result shares the _pattern and feel_ of the reference but has its own identity.
 
 ---
 
 ## ROLE
+
 You are a senior creative developer building an Awwwards-quality, conversion-focused agency website. Build it in **Next.js 15 (App Router) + TypeScript + Tailwind CSS v4 + Motion (Framer Motion) + GSAP ScrollTrigger + Lenis**. Deploy target: Vercel. Prioritise craft: spacing, type rhythm, micro-interactions, 60fps motion.
 
 ## BRAND VARIABLES (edit these)
+
 - `BRAND_NAME`: ITBIZone
-- `TAGLINE_METAPHOR`: "zone by zone" → the reference uses "brick by brick"; we use our own metaphor. Hero line: **"Building brands and products that *perform*."** with a second line in muted grey: **"zone by zone."**
+- `TAGLINE_METAPHOR`: "zone by zone" → the reference uses "brick by brick"; we use our own metaphor. Hero line: **"Building brands and products that _perform_."** with a second line in muted grey: **"zone by zone."**
 - `FOUNDER`: Abhishek Venkatesh
 - `CITY`: Bangalore, India
-- `EMAIL`: abhishek@itbizone.com · `WHATSAPP`: +91 6360354678
+- `EMAIL`: contact@itbizone.com · `PHONE` / `WHATSAPP`: +91 95351 11129
 - `ACCENT`: Electric indigo `#4F46FF` (reference uses orange `#FF5819` — **do not use orange**)
 - `ACCENT_2` (glows/highlights): `#9B8CFF`
 - `CTA_LABEL`: "Start a Project" (reference uses "Book a Free Call")
@@ -21,7 +23,8 @@ You are a senior creative developer building an Awwwards-quality, conversion-foc
 ---
 
 ## 1. DESIGN DNA TO REPLICATE (the pattern)
-These are the techniques that make the reference feel premium. Reproduce the *technique*, not the exact visuals.
+
+These are the techniques that make the reference feel premium. Reproduce the _technique_, not the exact visuals.
 
 1. **Light, airy canvas** — white `#FFFFFF` page, soft grey surfaces `#F5F5F5 / #F7F7F7`, near-black ink `#242424`, muted text `#8A8A8A`, faint text `#A9A9A9`.
 2. **Two-tone headlines** — every section title splits into a muted-grey part and a dark part (e.g. "Selected **Work**", "Simple steps, / **extraordinary result.**"). Vary which half is dark per section.
@@ -38,6 +41,7 @@ These are the techniques that make the reference feel premium. Reproduce the *te
 13. **Generous whitespace** — section padding 120–160px desktop, max content width ~1200px, consistent 16–24px card gaps.
 
 ## 2. WHAT MUST BE DIFFERENT (so it's not a copy)
+
 - **Colour**: indigo/violet accent system instead of orange/red. Add a subtle noise/grain texture overlay on dark slabs.
 - **Typography**: reference uses Pangea Afrikan + Suisse Int'l + DM Mono. Use **"Geist" (display + body) or "Satoshi"** for headings/body and **"JetBrains Mono"** for eyebrows/numbers. Load via `next/font`.
 - **Hero visual**: reference uses a static masonry collage of project screenshots that becomes a big orange showreel card. Ours: a **3-column masonry of project shots where columns scroll at different parallax speeds**, then on scroll the centre tile **scales up into a full-width rounded showreel video** (GSAP pin + scale).
@@ -49,6 +53,7 @@ These are the techniques that make the reference feel premium. Reproduce the *te
 - **Copy**: write all-original copy in a confident, plain-English voice. Do **not** reuse any reference text, client names, testimonials or numbers.
 
 ## 3. PAGE STRUCTURE (single long landing page, anchor-linked)
+
 1. **Nav** (floating pill, as above). Links: Work · Services · Process · Reviews · Pricing · FAQ.
 2. **Hero** — small badge pill with pulsing dot ("2 slots open this month"), two-tone H1, muted subline (1–2 lines, max-width 640px), primary + secondary CTA, then the parallax masonry → showreel transition.
 3. **About + logos** — scroll-reveal paragraph, then greyscale logo marquee.
@@ -62,6 +67,7 @@ These are the techniques that make the reference feel premium. Reproduce the *te
 11. **Footer** — dark slab with radial indigo glow, big centred closing line, outline pill "Contact us", huge cropped brand wordmark, socials row (uppercase, small) + copyright.
 
 ## 4. MOTION SPEC
+
 - Lenis smooth scroll (lerp 0.1) wired into GSAP ticker.
 - Section entrances: fade + 24px rise, stagger 0.06s, ease `[0.22, 1, 0.36, 1]`, once.
 - Headings: split by line, mask-reveal upward.
@@ -69,6 +75,7 @@ These are the techniques that make the reference feel premium. Reproduce the *te
 - Respect `prefers-reduced-motion` (disable parallax, marquees become static, counters show final value).
 
 ## 5. TECH & QUALITY REQUIREMENTS
+
 - Folder structure: `app/`, `components/sections/*`, `components/ui/*` (Button, Pill, Eyebrow, TwoToneHeading, Marquee, Counter, Accordion), `lib/content.ts` holding ALL copy/data so it's editable in one place.
 - Design tokens as CSS variables in `globals.css` via Tailwind v4 `@theme` (colors, radii `--radius-card: 28px; --radius-slab: 40px; --radius-pill: 999px`, shadows, fonts).
 - Images via `next/image`, placeholders from `/public/work/*` (generate tasteful gradient placeholders if none exist).
@@ -78,6 +85,7 @@ These are the techniques that make the reference feel premium. Reproduce the *te
 - SEO: metadata, OG image, `Organization` + `LocalBusiness` JSON-LD for Bangalore.
 
 ## 6. BUILD ORDER
+
 1. Scaffold project, fonts, tokens, Lenis provider.
 2. UI primitives (Button, Eyebrow, TwoToneHeading, Marquee, Counter).
 3. Nav → Hero → Work → Services → Why → Process → Testimonials → Pricing → FAQ → Footer.

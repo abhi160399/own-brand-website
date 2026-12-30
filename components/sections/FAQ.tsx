@@ -21,7 +21,7 @@ export function FAQ() {
           <Reveal delay={0.1} className="lg:col-span-5">
             <aside aria-label="Book an intro call" className="rounded-[32px] bg-white p-8 shadow-soft md:p-10 lg:sticky lg:top-28">
               <div className="flex items-center gap-4">
-                <span className="relative grid size-16 place-items-center rounded-full bg-gradient-to-br from-accent to-accent-2 text-lg font-medium text-white">
+                <span className="relative grid size-16 place-items-center rounded-full bg-gradient-to-br from-accent-press to-accent-deep text-lg font-medium text-white">
                   {brand.founderInitials}
                   <span className="absolute right-0.5 bottom-0.5 size-3.5 rounded-full border-2 border-white bg-emerald-500" aria-hidden />
                 </span>
@@ -55,7 +55,7 @@ export function FAQ() {
                     <span className="block font-medium whitespace-nowrap tabular-nums">{brand.whatsapp}</span>
                   </span>
                 </span>
-                <span className="label-mono text-accent transition-transform duration-300 group-hover:translate-x-1">Chat →</span>
+                <span className="label-mono text-accent-deep transition-transform duration-300 group-hover:translate-x-1">Chat →</span>
               </a>
             </aside>
           </Reveal>
